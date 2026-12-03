@@ -1,0 +1,51 @@
+; nvt.mdp - NVT Ensemble Temperature Equilibration (100 ps at 300 K)
+; Position restraints on protein and ligand heavy atoms (-DPOSRES)
+
+title                    = NVT Equilibration for MRSA Protein-Ligand Complex
+define                   = -DPOSRES -DPOSRES_LIG    ; Apply position restraints on protein and ligand heavy atoms
+
+; Run control
+integrator               = md          ; Leap-frog integrator
+nsteps                   = 50000       ; 2 * 50000 = 100 ps
+dt                       = 0.002       ; 2 fs time step
+
+; Output control
+nstxout-compressed       = 5000        ; Save coordinates (.xtc) every 10.0 ps
+compressed-x-precision   = 1000
+nstenergy                = 1000        ; Save energies (.edr) every 2.0 ps
+nstlog                   = 1000        ; Update log file every 2.0 ps
+
+; Bond parameters
+continuation             = no          ; Starting from energy-minimized structure
+constraint_algorithm     = lincs       ; Holonomic LINCS constraint algorithm
+constraints              = h-bonds     ; Constrain all bonds involving hydrogen
+lincs_iter               = 1           ; LINCS iterations
+lincs_order              = 4           ; Highest order in the expansion of the constraint matrix
+
+; Non-bonded interactions
+cutoff-scheme            = Verlet
+ns_type                  = grid
+nstlist                  = 10
+rcoulomb                 = 1.0
+rvdw                     = 1.0
+coulombtype              = PME
+pme_order                = 4
+fourierspacing           = 0.16
+
+; Temperature coupling
+tcoupl                   = V-rescale   ; Modified Berendsen thermostat with stochastic term
+tc-grps                  = Protein_Other Water_and_ions ; Separate solute and solvent thermostats
+tau_t                    = 0.1     0.1 ; Coupling time constant (ps)
+ref_t                    = 300     300 ; Reference target temperature (K)
+
+; Pressure coupling (Off in NVT)
+pcoupl                   = no
+
+; Periodic boundary conditions & dispersion correction
+pbc                      = xyz
+DispCorr                 = EnerPres
+
+; Velocity generation
+gen_vel                  = yes         ; Assign initial velocities from Maxwell distribution
+gen_temp                 = 300         ; Temperature for Maxwell distribution (K)
+gen_seed                 = -1          ; Pseudo-random seed

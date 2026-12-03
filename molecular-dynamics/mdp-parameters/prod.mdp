@@ -1,0 +1,52 @@
+; prod.mdp - Production Molecular Dynamics Simulation (100 ns at 300 K, 1.0 bar)
+; Unconstrained biomolecular sampling under explicit solvent
+
+title                    = 100 ns Production MD for MRSA Protein-Ligand Complex
+
+; Run control
+integrator               = md          ; Leap-frog algorithm
+nsteps                   = 50000000    ; 2 * 50000000 = 100,000 ps = 100 ns
+dt                       = 0.002       ; 2 fs integration time step
+
+; Output control
+nstxout-compressed       = 5000        ; Output trajectory (.xtc) every 10.0 ps (10,000 frames)
+compressed-x-precision   = 1000        ; Trajectory precision
+nstenergy                = 5000        ; Save system energies (.edr) every 10.0 ps
+nstlog                   = 5000        ; Output to log file every 10.0 ps
+
+; Bond parameters
+continuation             = yes         ; Restarting from NPT equilibration
+constraint_algorithm     = lincs       ; Holonomic constraints algorithm
+constraints              = h-bonds     ; Constrain bonds containing hydrogen
+lincs_iter               = 1           ; Iterations for LINCS
+lincs_order              = 4           ; Order of matrix expansion
+
+; Neighbor searching and electrostatics
+cutoff-scheme            = Verlet      ; Verlet neighbor searching
+ns_type                  = grid        ; Grid search method
+nstlist                  = 10          ; Update neighbor list every 10 steps
+rcoulomb                 = 1.0         ; Electrostatic cut-off (nm)
+rvdw                     = 1.0         ; Van der Waals cut-off (nm)
+coulombtype              = PME         ; Particle Mesh Ewald
+pme_order                = 4           ; Interpolation order
+fourierspacing           = 0.16        ; FFT grid spacing (nm)
+
+; Temperature coupling
+tcoupl                   = V-rescale   ; Stochastic velocity-rescaling thermostat
+tc-grps                  = Protein_Other Water_and_ions ; Two thermostat groups
+tau_t                    = 0.1     0.1 ; Coupling time constant (ps)
+ref_t                    = 300     300 ; Equilibrium temperature (K)
+
+; Pressure coupling
+pcoupl                   = Parrinello-Rahman ; True thermodynamic ensemble barostat
+pcoupltype               = isotropic   ; Isotropic volume fluctuations
+tau_p                    = 2.0         ; Barostat relaxation time constant (ps)
+ref_p                    = 1.0         ; Target pressure (bar)
+compressibility          = 4.5e-5      ; Compressibility of water (bar^-1)
+
+; Periodic boundary conditions & dispersion correction
+pbc                      = xyz         ; 3D periodic boundary conditions
+DispCorr                 = EnerPres    ; Analytical long-range dispersion correction
+
+; Velocity continuation
+gen_vel                  = no          ; Velocities continued from NPT

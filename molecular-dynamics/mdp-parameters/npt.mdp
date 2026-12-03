@@ -1,0 +1,54 @@
+; npt.mdp - NPT Ensemble Pressure Equilibration (100 ps at 1.0 bar, 300 K)
+; Position restraints on protein and ligand heavy atoms (-DPOSRES)
+
+title                    = NPT Equilibration for MRSA Protein-Ligand Complex
+define                   = -DPOSRES -DPOSRES_LIG    ; Apply position restraints on protein and ligand heavy atoms
+
+; Run control
+integrator               = md          ; Leap-frog integrator
+nsteps                   = 50000       ; 2 * 50000 = 100 ps
+dt                       = 0.002       ; 2 fs time step
+
+; Output control
+nstxout-compressed       = 5000        ; Save coordinates (.xtc) every 10.0 ps
+compressed-x-precision   = 1000
+nstenergy                = 1000        ; Save energies (.edr) every 2.0 ps
+nstlog                   = 1000        ; Update log file every 2.0 ps
+
+; Bond parameters
+continuation             = yes         ; Restarting dynamically from NVT
+constraint_algorithm     = lincs
+constraints              = h-bonds
+lincs_iter               = 1
+lincs_order              = 4
+
+; Non-bonded interactions
+cutoff-scheme            = Verlet
+ns_type                  = grid
+nstlist                  = 10
+rcoulomb                 = 1.0
+rvdw                     = 1.0
+coulombtype              = PME
+pme_order                = 4
+fourierspacing           = 0.16
+
+; Temperature coupling
+tcoupl                   = V-rescale
+tc-grps                  = Protein_Other Water_and_ions
+tau_t                    = 0.1     0.1
+ref_t                    = 300     300
+
+; Pressure coupling (C-rescale stochastic cell-rescaling barostat for stable equilibration)
+pcoupl                   = C-rescale   ; First-order exact NPT barostat (avoids Parrinello-Rahman oscillations)
+pcoupltype               = isotropic   ; Uniform cubic/orthorhombic scaling
+tau_p                    = 1.0         ; Barostat relaxation time constant (ps)
+ref_p                    = 1.0         ; Target pressure (bar)
+compressibility          = 4.5e-5      ; Isothermal compressibility of water (bar^-1)
+refcoord_scaling         = com         ; Scale coordinates with center-of-mass
+
+; Periodic boundary conditions & dispersion correction
+pbc                      = xyz
+DispCorr                 = EnerPres
+
+; Velocity continuation
+gen_vel                  = no          ; Carry over velocities from NVT trajectory

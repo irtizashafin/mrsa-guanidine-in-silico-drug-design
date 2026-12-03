@@ -1,0 +1,52 @@
+; prod_50ns.mdp - 50 ns Production Molecular Dynamics Parameter File
+; Useful for faster screening across large compound libraries
+
+title                    = 50 ns Production MD for MRSA Protein-Ligand Complex
+
+; Run control
+integrator               = md
+nsteps                   = 25000000    ; 2 * 25000000 = 50,000 ps = 50 ns
+dt                       = 0.002       ; 2 fs
+
+; Output control
+nstxout-compressed       = 5000        ; Save trajectory (.xtc) every 10.0 ps (5,000 frames)
+compressed-x-precision   = 1000
+nstenergy                = 5000        ; Save energies (.edr) every 10.0 ps
+nstlog                   = 5000
+
+; Bond parameters
+continuation             = yes
+constraint_algorithm     = lincs
+constraints              = h-bonds
+lincs_iter               = 1
+lincs_order              = 4
+
+; Nonbonded interactions
+cutoff-scheme            = Verlet
+ns_type                  = grid
+nstlist                  = 10
+rcoulomb                 = 1.0
+rvdw                     = 1.0
+coulombtype              = PME
+pme_order                = 4
+fourierspacing           = 0.16
+
+; Temperature coupling
+tcoupl                   = V-rescale
+tc-grps                  = Protein_Other Water_and_ions
+tau_t                    = 0.1     0.1
+ref_t                    = 300     300
+
+; Pressure coupling
+pcoupl                   = Parrinello-Rahman
+pcoupltype               = isotropic
+tau_p                    = 2.0
+ref_p                    = 1.0
+compressibility          = 4.5e-5
+
+; Periodic boundary conditions & dispersion correction
+pbc                      = xyz
+DispCorr                 = EnerPres
+
+; Velocity continuation
+gen_vel                  = no

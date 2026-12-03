@@ -1,0 +1,11 @@
+Name,Distance_A,Category,Type,Color_RGB
+"N:UNK1:H - A:TYR399:OH",2.11745,"Hydrogen Bond","Conventional Hydrogen Bond","rgb(0,255,0)"
+"N:UNK1:HN - A:HIS252:NE2",2.83309,"Hydrogen Bond","Conventional Hydrogen Bond","rgb(0,255,0)"
+"N:UNK1:HN - A:TYR399:OH",2.48984,"Hydrogen Bond","Conventional Hydrogen Bond","rgb(0,255,0)"
+"A:ARG395:NH2 - N:UNK1",4.19387,"Electrostatic","Pi-Cation","rgb(255,150,0)"
+"A:ASP385:OD1 - N:UNK1",3.64360,"Electrostatic","Pi-Anion","rgb(255,150,0)"
+"N:UNK1 - N:UNK1",5.23629,"Hydrophobic","Pi-Pi T-shaped","rgb(255,100,200)"
+"N:UNK1 - A:PRO341",4.47809,"Hydrophobic","Pi-Alkyl","rgb(255,200,255)"
+"N:UNK1 - A:VAL450",4.90701,"Hydrophobic","Pi-Alkyl","rgb(255,200,255)"
+"N:UNK1 - A:ILE488",5.09859,"Hydrophobic","Pi-Alkyl","rgb(255,200,255)"
+"N:UNK1 - A:PRO341",5.19948,"Hydrophobic","Pi-Alkyl","rgb(255,200,255)"

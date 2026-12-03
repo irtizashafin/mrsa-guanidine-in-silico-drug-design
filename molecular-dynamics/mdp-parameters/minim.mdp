@@ -1,0 +1,25 @@
+; minim.mdp - Steepest Descent Energy Minimization Parameter File
+; Prepared for MRSA Protein-Ligand Complexes (OPLS-AA / GAFF, TIP3P, 0.154 M NaCl)
+
+; Run parameters
+integrator               = steep       ; Algorithm (steep = steepest descent minimization)
+emtol                    = 1000.0      ; Stop minimization when maximum force < 1000.0 kJ/mol/nm
+emstep                   = 0.01        ; Energy step size (nm)
+nsteps                   = 50000       ; Maximum number of minimization steps
+
+; Neighbor searching and cutoff parameters
+nstlist                  = 10          ; Frequency to update the neighbor list (steps)
+cutoff-scheme            = Verlet      ; Buffered Verlet neighbor list searching
+ns_type                  = grid        ; Method to determine neighbor list
+rlist                    = 1.0         ; Cut-off distance for short-range neighbor list (nm)
+rcoulomb                 = 1.0         ; Short-range electrostatic cut-off (nm)
+rvdw                     = 1.0         ; Short-range van der Waals cut-off (nm)
+
+; Electrostatics
+coulombtype              = PME         ; Particle Mesh Ewald for long-range electrostatics
+pme_order                = 4           ; Cubic interpolation
+fourierspacing           = 0.16        ; Grid spacing for FFT
+
+; Periodic boundary conditions & dispersion correction
+pbc                      = xyz         ; Periodic Boundary Conditions in 3 dimensions
+DispCorr                 = EnerPres    ; Long-range dispersion corrections for Energy and Pressure

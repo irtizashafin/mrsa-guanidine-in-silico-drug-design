@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="MRSA Guanidine-Functionalized Compounds In Silico Drug Design Dataset">
+  <defs>
+    <linearGradient id="mbg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="60%" stop-color="#0F1D2C"/>
+      <stop offset="100%" stop-color="#0B2633"/>
+    </linearGradient>
+    <linearGradient id="macc-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="248" rx="16" fill="url(#mbg-dark)" stroke="#1E3A4C" stroke-width="1.5"/>
+  <g class="f">
+    <rect x="52" y="34" width="386" height="28" rx="14" fill="#112B38" stroke="#14B8A6" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="70" cy="48" r="4" fill="#14B8A6"/>
+    <text x="84" y="52" font-size="11" font-weight="700" letter-spacing="1.2" fill="#5EEAD4">MULTI-TARGET IN SILICO DRUG DESIGN SUITE</text>
+    <text x="52" y="108" font-size="34" font-weight="700" letter-spacing="-0.6" fill="#F0F6FC">Guanidine-Functionalized Leads vs. MRSA</text>
+    <text x="52" y="144" font-size="16.5" font-weight="500" fill="#CBD5E1">DFT / TDOS &#8226; ADMET &#8226; 5-Target Docking &#8226; Discovery Studio &#8226; 100 ns MD &amp; PCA</text>
+    <rect x="52" y="166" width="118" height="3.2" rx="1.6" fill="url(#macc-dark)"/>
+    <text x="52" y="204" font-size="13.5" fill="#94A3B8">ClfA &#183; PBP2a &#183; ClfB &#183; IcaA &#183; AgrA  |  9 Excel Workbooks (37 Charts)  &#183;  GROMACS MD</text>
+  </g>
+  <g class="f">
+    <rect x="810" y="36" width="166" height="82" rx="12" fill="#0F172A" stroke="#1E3A4C" stroke-width="1.2"/>
+    <text x="828" y="62" font-size="10.5" font-weight="700" letter-spacing="1" fill="#94A3B8">PEAK AFFINITY</text>
+    <text x="828" y="98" font-size="24" font-weight="700" fill="#5EEAD4">-12.0 kcal</text>
+
+    <rect x="990" y="36" width="166" height="82" rx="12" fill="#0F172A" stroke="#1E3A4C" stroke-width="1.2"/>
+    <text x="1008" y="62" font-size="10.5" font-weight="700" letter-spacing="1" fill="#94A3B8">5-TARGET MEAN</text>
+    <text x="1008" y="98" font-size="24" font-weight="700" fill="#38BDF8">-9.92 kcal</text>
+
+    <rect x="810" y="132" width="166" height="82" rx="12" fill="#0F172A" stroke="#1E3A4C" stroke-width="1.2"/>
+    <text x="828" y="158" font-size="10.5" font-weight="700" letter-spacing="1" fill="#94A3B8">100 ns MD RMSD</text>
+    <text x="828" y="194" font-size="24" font-weight="700" fill="#5EEAD4">0.21 nm</text>
+
+    <rect x="990" y="132" width="166" height="82" rx="12" fill="#0F172A" stroke="#1E3A4C" stroke-width="1.2"/>
+    <text x="1008" y="158" font-size="10.5" font-weight="700" letter-spacing="1" fill="#94A3B8">EXCEL CHARTS</text>
+    <text x="1008" y="194" font-size="24" font-weight="700" fill="#38BDF8">37 Native</text>
+  </g>
+</svg>

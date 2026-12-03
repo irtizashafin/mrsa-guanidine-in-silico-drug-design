@@ -1,0 +1,6 @@
+Complex,c1,c2,c3,c4,c5,Convergence_Verdict
+MRSA252 ClfA - Compound 3a (i9),0.0168,0.0054,0.0011,0.0032,0.0008,Converged (Stationary Sampling)
+PBP2a - Compound 5c,0.0197,0.0070,0.0011,0.0038,0.0003,Converged (Stationary Sampling)
+PBP2a - Compound 5a,0.0198,0.0069,0.0012,0.0044,0.0033,Converged (Stationary Sampling)
+ClfB - Compound 5c,0.0182,0.0059,0.0006,0.0053,0.0014,Converged (Stationary Sampling)
+PBP2a - Oxacillin,0.9945,0.0344,0.0099,0.0009,0.0035,Diffusive Drift (Unstable)
